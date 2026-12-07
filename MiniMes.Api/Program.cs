@@ -1,18 +1,22 @@
+using System.Text.Json.Serialization;
+using MiniMes.Api.Features.WorkOrders;
 using MiniMes.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddScoped<IWorkOrderQueryService, WorkOrderQueryService>();
+
+builder.Services
+    .AddControllers()
+    // Enums travel as names ("Released"), matching how they are stored in the database.
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
