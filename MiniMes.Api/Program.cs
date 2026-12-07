@@ -20,6 +20,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    // Swagger UI over the built-in OpenAPI document, development only.
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "MiniMes API v1"));
 }
 
 app.UseHttpsRedirection();
