@@ -23,6 +23,9 @@ internal static class WorkOrderSeed
             new(2026, 12, 9, 6, 0, 0, DateTimeKind.Utc), new(2026, 12, 9, 12, 0, 0, DateTimeKind.Utc)),
         // Unscheduled draft: no equipment and no planned dates yet.
         Create(5, "WO-2026-0005", "CMP-A100", 1000.000m, WorkOrderStatus.Draft, 200, null, null, null),
+        // Unscheduled, tied on priority with WO-2026-0003 and -0004: exercises the
+        // "scheduled first, unscheduled last" ordering within one priority.
+        Create(6, "WO-2026-0006", "CMP-B200", 900.000m, WorkOrderStatus.Draft, 100, null, null, null),
     ];
 
     // Anonymous objects rather than WorkOrder instances, so the database-generated

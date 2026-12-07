@@ -165,6 +165,18 @@ namespace MiniMes.Infrastructure.Migrations
                             Priority = 200,
                             Status = "Draft",
                             WorkOrderNo = "WO-2026-0005"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = "seed",
+                            IsDeleted = false,
+                            ItemCode = "CMP-B200",
+                            PlannedQty = 900.000m,
+                            Priority = 100,
+                            Status = "Draft",
+                            WorkOrderNo = "WO-2026-0006"
                         });
                 });
 #pragma warning restore 612, 618
