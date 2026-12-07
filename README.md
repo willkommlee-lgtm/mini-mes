@@ -44,6 +44,22 @@ cd web && npm run dev                       # front end
 
 Create a `.env` file with `DB_PASSWORD=...` before starting the database.
 
+The API reads its connection string from configuration under the name `MesDb`,
+never from a committed file. For local development, use user secrets:
+
+```bash
+dotnet user-secrets set ConnectionStrings:MesDb "Server=localhost,1433;Database=MiniMes;User Id=sa;Password=<DB_PASSWORD>;TrustServerCertificate=True" --project MiniMes.Api
+```
+
+In other environments, set the `ConnectionStrings__MesDb` environment variable.
+
+Create the schema and seed data (`dotnet-ef` is pinned as a local tool):
+
+```bash
+dotnet tool restore
+dotnet ef database update --project MiniMes.Infrastructure --startup-project MiniMes.Api
+```
+
 ## Documentation
 
 - [Design](docs/design.md) — architecture, modules, entities, API surface
