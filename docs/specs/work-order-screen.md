@@ -1,6 +1,6 @@
 # Spec: Work Order screen — completing the vertical slice
 
-The browser half of the slice. When this is done, data goes from SQL Server to a
+The browser half of the slice. When this is done, data goes from PostgreSQL to a
 table a person can look at, and the pattern for the remaining eight modules is
 fixed.
 

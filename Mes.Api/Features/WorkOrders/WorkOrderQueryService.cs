@@ -28,7 +28,7 @@ public class WorkOrderQueryService(MesDbContext db) : IWorkOrderQueryService
 
         return await query
             .OrderBy(w => w.Priority)
-            // Scheduled work orders first, unscheduled ones last (SQL Server sorts NULL first by default).
+            // Scheduled work orders first, unscheduled ones last (explicit, because databases sort NULL differently).
             .ThenBy(w => w.PlannedStartAt == null)
             .ThenBy(w => w.PlannedStartAt)
             .ThenBy(w => w.Id)

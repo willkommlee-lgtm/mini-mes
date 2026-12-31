@@ -20,7 +20,7 @@ public static class DependencyInjection
                 $"Set it with 'dotnet user-secrets set ConnectionStrings:{ConnectionStringName} \"...\"' " +
                 $"or the ConnectionStrings__{ConnectionStringName} environment variable.");
 
-        services.AddDbContext<MesDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddDbContext<MesDbContext>(options => options.UseNpgsql(connectionString));
 
         return services;
     }

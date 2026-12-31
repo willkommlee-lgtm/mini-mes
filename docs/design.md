@@ -9,7 +9,7 @@
 [ ASP.NET Core Web API ]  <-- [ Equipment simulator ]  console app, stands in
           |  EF Core                                    for shop-floor equipment
           v
-[ SQL Server ]                Docker container
+[ PostgreSQL ]                Docker container
 ```
 
 The simulator is a separate process that posts measurements and production

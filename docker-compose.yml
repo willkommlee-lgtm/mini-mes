@@ -1,14 +1,13 @@
 services:
   db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: minimes-db
+    image: postgres:18
+    container_name: factory-postgres
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
-      MSSQL_PID: "Developer"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+      POSTGRES_DB: factory
     ports:
-      - "1433:1433"
+      - "127.0.0.1:5432:5432"
     volumes:
-      - mssql-data:/var/opt/mssql
+      - pgdata:/var/lib/postgresql
 volumes:
-  mssql-data:
+  pgdata:

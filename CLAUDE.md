@@ -1,7 +1,7 @@
 # MES
 
 A Manufacturing Execution System for a rubber compounding plant, built as a
-portfolio project. Web-based: React front end, ASP.NET Core REST API, SQL Server.
+portfolio project. Web-based: React front end, ASP.NET Core REST API, PostgreSQL.
 
 ## Domain
 
@@ -20,7 +20,7 @@ simulator stands in for them and calls the MES over REST.
 
 - .NET 10 (LTS), ASP.NET Core Web API with controllers
 - EF Core, code-first migrations
-- SQL Server 2022 in a Docker container
+- PostgreSQL 18 in a Docker container
 - SignalR for live equipment data
 - React + TypeScript + Vite, Ant Design, TanStack Query
 - ASP.NET Core Identity + JWT

@@ -19,7 +19,7 @@ of every week. Status is tracked separately; this file holds the sequence.
 ## Tasks
 
 ### Week 0 — environment
-- .NET SDK, VS Code with C# Dev Kit, SQL Server container, SSMS
+- .NET SDK, VS Code with C# Dev Kit, PostgreSQL container, DBeaver
 - Solution: Api, Domain, Infrastructure, Tests
 - React + Vite project
 - Read the Web API and EF Core tutorials

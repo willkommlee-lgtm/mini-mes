@@ -27,6 +27,7 @@ public class WorkOrderConfiguration : AuditableEntityConfiguration<WorkOrder>
         // Defaults for Priority and Status are set in the entity, not as database
         // defaults, to avoid EF's sentinel-value warning.
 
+        // Maps to PostgreSQL's built-in xmin system column, so no extra column is created.
         builder.Property(w => w.RowVersion).IsRowVersion();
 
         builder.HasData(WorkOrderSeed.Data);

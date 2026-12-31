@@ -20,13 +20,13 @@ gates enforced in the data flow rather than in reports.
 ## Architecture
 
 ```
-React + TypeScript  ->  ASP.NET Core Web API  ->  SQL Server
+React + TypeScript  ->  ASP.NET Core Web API  ->  PostgreSQL
                               ^
                      Equipment simulator
 ```
 
 - **.NET 10**, ASP.NET Core Web API, EF Core code-first
-- **SQL Server 2022** in a container
+- **PostgreSQL 18** in a container
 - **React + TypeScript**, Ant Design, TanStack Query
 - **SignalR** for live equipment measurements
 - An **equipment simulator** stands in for shop-floor hardware
@@ -48,7 +48,7 @@ The API reads its connection string from configuration under the name `MesDb`,
 never from a committed file. For local development, use user secrets:
 
 ```bash
-dotnet user-secrets set ConnectionStrings:MesDb "Server=localhost,1433;Database=MiniMes;User Id=sa;Password=<DB_PASSWORD>;TrustServerCertificate=True" --project Mes.Api
+dotnet user-secrets set ConnectionStrings:MesDb "Host=localhost;Port=5432;Database=factory;Username=postgres;Password=<DB_PASSWORD>" --project Mes.Api
 ```
 
 In other environments, set the `ConnectionStrings__MesDb` environment variable.
