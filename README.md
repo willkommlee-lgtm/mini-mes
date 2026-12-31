@@ -1,4 +1,4 @@
-# MiniMES
+# MES
 
 A Manufacturing Execution System for a rubber compounding plant.
 
@@ -38,7 +38,7 @@ out of scope by design; the simulator calls the API the way equipment would.
 
 ```bash
 docker compose up -d                        # database
-dotnet watch --project MiniMes.Api          # API
+dotnet watch --project Mes.Api          # API
 cd web && npm run dev                       # front end
 ```
 
@@ -48,7 +48,7 @@ The API reads its connection string from configuration under the name `MesDb`,
 never from a committed file. For local development, use user secrets:
 
 ```bash
-dotnet user-secrets set ConnectionStrings:MesDb "Server=localhost,1433;Database=MiniMes;User Id=sa;Password=<DB_PASSWORD>;TrustServerCertificate=True" --project MiniMes.Api
+dotnet user-secrets set ConnectionStrings:MesDb "Server=localhost,1433;Database=MiniMes;User Id=sa;Password=<DB_PASSWORD>;TrustServerCertificate=True" --project Mes.Api
 ```
 
 In other environments, set the `ConnectionStrings__MesDb` environment variable.
@@ -57,7 +57,7 @@ Create the schema and seed data (`dotnet-ef` is pinned as a local tool):
 
 ```bash
 dotnet tool restore
-dotnet ef database update --project MiniMes.Infrastructure --startup-project MiniMes.Api
+dotnet ef database update --project Mes.Infrastructure --startup-project Mes.Api
 ```
 
 ## Documentation

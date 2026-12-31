@@ -1,4 +1,4 @@
-# MiniMES
+# MES
 
 A Manufacturing Execution System for a rubber compounding plant, built as a
 portfolio project. Web-based: React front end, ASP.NET Core REST API, SQL Server.
@@ -31,10 +31,10 @@ Do not add libraries beyond this list without asking.
 ## Project layout
 
 ```
-MiniMes.Api/             Controllers grouped per module under Features/
-MiniMes.Domain/          Entities and domain rules. References nothing.
-MiniMes.Infrastructure/  DbContext, migrations. References Domain.
-MiniMes.Tests/           Domain logic tests.
+Mes.Api/             Controllers grouped per module under Features/
+Mes.Domain/          Entities and domain rules. References nothing.
+Mes.Infrastructure/  DbContext, migrations. References Domain.
+Mes.Tests/           Domain logic tests.
 web/                     React front end.
 ```
 
@@ -47,7 +47,7 @@ logic has to be testable without a database.
 - All code, comments, commit messages and documentation in **English**.
 - Entities: PascalCase, singular — `WorkOrder`, `MaterialIssue`, `LotGenealogy`.
 - A module's controller, service and DTOs live together in
-  `MiniMes.Api/Features/<Module>/` (vertical slice).
+  `Mes.Api/Features/<Module>/` (vertical slice).
 - A state change that carries business rules gets its own action endpoint
   (`POST /api/workorders/{id}/release`), not a generic `PUT`.
 - Every write operation is recorded in `AuditLog`.
@@ -67,11 +67,11 @@ logic has to be testable without a database.
 ```
 docker compose up -d                                 start the database
 dotnet build                                         build the solution
-dotnet watch --project MiniMes.Api                   run the API with hot reload
+dotnet watch --project Mes.Api                   run the API with hot reload
 dotnet test                                          run tests
 
-dotnet ef migrations add <Name> --project MiniMes.Infrastructure --startup-project MiniMes.Api
-dotnet ef database update --project MiniMes.Infrastructure --startup-project MiniMes.Api
+dotnet ef migrations add <Name> --project Mes.Infrastructure --startup-project Mes.Api
+dotnet ef database update --project Mes.Infrastructure --startup-project Mes.Api
 ```
 
 ## Important

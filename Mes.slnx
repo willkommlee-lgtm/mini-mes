@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Mes.Api/Mes.Api.csproj" />
+  <Project Path="Mes.Domain/Mes.Domain.csproj" />
+  <Project Path="Mes.Infrastructure/Mes.Infrastructure.csproj" />
+  <Project Path="Mes.Tests/Mes.Tests.csproj" />
+</Solution>

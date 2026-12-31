@@ -1,0 +1,19 @@
+@Mes.Api_HostAddress = http://localhost:5273
+
+### List all work orders (priority, then planned start; unscheduled last)
+GET {{Mes.Api_HostAddress}}/api/workorders
+Accept: application/json
+
+### List filtered by status
+GET {{Mes.Api_HostAddress}}/api/workorders?status=Released
+Accept: application/json
+
+### Single work order
+GET {{Mes.Api_HostAddress}}/api/workorders/1
+Accept: application/json
+
+### Missing work order -> 404
+GET {{Mes.Api_HostAddress}}/api/workorders/999
+Accept: application/json
+
+###

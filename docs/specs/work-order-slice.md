@@ -9,7 +9,7 @@ endpoint, Swagger check.
 
 ## Entity
 
-`MiniMes.Domain/Entities/WorkOrder.cs`
+`Mes.Domain/Entities/WorkOrder.cs`
 
 | Field | Type | Notes |
 |-------|------|-------|
@@ -28,7 +28,7 @@ endpoint, Swagger check.
 
 ### Base class
 
-`MiniMes.Domain/Common/AuditableEntity.cs` — every entity inherits from it.
+`Mes.Domain/Common/AuditableEntity.cs` — every entity inherits from it.
 
 | Field | Type |
 |-------|------|
@@ -59,7 +59,7 @@ an oversight.
 
 ## EF configuration
 
-`MiniMes.Infrastructure/MesDbContext.cs`
+`Mes.Infrastructure/MesDbContext.cs`
 
 - Unique index on `WorkOrderNo`
 - `PlannedQty` precision `(18,3)`
@@ -77,8 +77,8 @@ are twenty entities.
 Name it `InitialCreate`.
 
 ```
-dotnet ef migrations add InitialCreate --project MiniMes.Infrastructure --startup-project MiniMes.Api
-dotnet ef database update --project MiniMes.Infrastructure --startup-project MiniMes.Api
+dotnet ef migrations add InitialCreate --project Mes.Infrastructure --startup-project Mes.Api
+dotnet ef database update --project Mes.Infrastructure --startup-project Mes.Api
 ```
 
 ## Seed data
@@ -88,7 +88,7 @@ item codes, varied priorities and planned dates.
 
 ## API
 
-`MiniMes.Api/Features/WorkOrders/`
+`Mes.Api/Features/WorkOrders/`
 
 | Endpoint | Behaviour |
 |----------|-----------|
