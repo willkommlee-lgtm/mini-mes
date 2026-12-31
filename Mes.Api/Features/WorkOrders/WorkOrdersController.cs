@@ -5,7 +5,8 @@ namespace Mes.Api.Features.WorkOrders;
 
 [ApiController]
 [Route("api/workorders")]
-public class WorkOrdersController(IWorkOrderQueryService queries) : ControllerBase
+public class WorkOrdersController(IWorkOrderQueryService queries, IWorkOrderCommandService commands)
+    : ControllerBase
 {
     /// <summary>Lists work orders by priority, then planned start (unscheduled last).</summary>
     [HttpGet]
@@ -23,5 +24,17 @@ public class WorkOrdersController(IWorkOrderQueryService queries) : ControllerBa
     {
         var workOrder = await queries.GetByIdAsync(id, cancellationToken);
         return workOrder is null ? NotFound() : Ok(workOrder);
+    }
+
+    /// <summary>Creates a work order as a draft.</summary>
+    [HttpPost]
+    [ProducesResponseType<WorkOrderListItemDto>(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<WorkOrderListItemDto>> Create(
+        CreateWorkOrderRequest request, CancellationToken cancellationToken)
+    {
+        var id = await commands.CreateAsync(request, cancellationToken);
+        var workOrder = await queries.GetByIdAsync(id, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id }, workOrder);
     }
 }

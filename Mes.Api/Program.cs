@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<IWorkOrderQueryService, WorkOrderQueryService>();
+builder.Services.AddScoped<IWorkOrderCommandService, WorkOrderCommandService>();
 
 builder.Services
     .AddControllers()

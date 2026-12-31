@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { Alert, Button, Table, Tag, Typography, type TableProps } from 'antd'
+import { Alert, Button, Flex, Table, Tag, Typography, type TableProps } from 'antd'
+import { useState } from 'react'
 import { getWorkOrders, type WorkOrder, type WorkOrderStatus } from '../api/workOrders'
+import { CreateWorkOrderModal } from './CreateWorkOrderModal'
 
 const STATUS_VIEW: Record<WorkOrderStatus, { label: string; color: string }> = {
   Draft: { label: 'Draft', color: 'default' },
@@ -38,6 +40,7 @@ const columns: TableProps<WorkOrder>['columns'] = [
 ]
 
 export function WorkOrdersPage() {
+  const [isCreating, setIsCreating] = useState(false)
   const { data, error, isFetching, refetch } = useQuery({
     queryKey: ['workOrders'],
     queryFn: getWorkOrders,
@@ -45,7 +48,13 @@ export function WorkOrdersPage() {
 
   return (
     <>
-      <Typography.Title level={2}>Work Orders</Typography.Title>
+      <Flex justify="space-between" align="center">
+        <Typography.Title level={2}>Work Orders</Typography.Title>
+        <Button type="primary" onClick={() => setIsCreating(true)}>
+          New work order
+        </Button>
+      </Flex>
+      <CreateWorkOrderModal open={isCreating} onClose={() => setIsCreating(false)} />
       {error ? (
         <Alert
           type="error"

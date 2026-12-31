@@ -1,3 +1,5 @@
+import { post, request } from './client'
+
 export type WorkOrderStatus = 'Draft' | 'Released' | 'InProgress' | 'Completed' | 'Cancelled'
 
 // Same shape as WorkOrderListItemDto on the server.
@@ -13,9 +15,17 @@ export type WorkOrder = {
   plannedEndAt: string | null
 }
 
-// GET /api/workorders
-export async function getWorkOrders(): Promise<WorkOrder[]> {
-  const response = await fetch('/api/workorders')
-  if (!response.ok) throw new Error(`The server answered with status ${response.status}.`)
-  return response.json()
+export type NewWorkOrder = {
+  itemCode: string
+  plannedQty: number
+  priority: number
+  equipmentCode?: string
+  plannedStartAt?: string
+  plannedEndAt?: string
 }
+
+const URL = '/api/workorders'
+
+export const getWorkOrders = () => request<WorkOrder[]>(URL)
+
+export const createWorkOrder = (order: NewWorkOrder) => post<WorkOrder>(URL, order)
