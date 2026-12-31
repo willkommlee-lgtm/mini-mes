@@ -3,6 +3,7 @@ import { Alert, Button, Flex, Table, Tag, Typography, type TableProps } from 'an
 import { useState } from 'react'
 import { getWorkOrders, type WorkOrder, type WorkOrderStatus } from '../api/workOrders'
 import { CreateWorkOrderModal } from './CreateWorkOrderModal'
+import { WorkOrderActions } from './WorkOrderActions'
 
 const STATUS_VIEW: Record<WorkOrderStatus, { label: string; color: string }> = {
   Draft: { label: 'Draft', color: 'default' },
@@ -37,6 +38,9 @@ const columns: TableProps<WorkOrder>['columns'] = [
   { title: 'Equipment', dataIndex: 'equipmentCode', render: (code: string | null) => code ?? '-' },
   { title: 'Planned start', dataIndex: 'plannedStartAt', render: formatDateTime },
   { title: 'Planned end', dataIndex: 'plannedEndAt', render: formatDateTime },
+  { title: 'Started', dataIndex: 'startedAt', render: formatDateTime },
+  { title: 'Completed', dataIndex: 'completedAt', render: formatDateTime },
+  { title: 'Action', key: 'action', fixed: 'right', render: (_, order) => <WorkOrderActions order={order} /> },
 ]
 
 export function WorkOrdersPage() {

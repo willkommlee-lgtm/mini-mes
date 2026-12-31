@@ -37,4 +37,39 @@ public class WorkOrdersController(IWorkOrderQueryService queries, IWorkOrderComm
         var workOrder = await queries.GetByIdAsync(id, cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id }, workOrder);
     }
+
+    /// <summary>Draft -> Released: the shop floor may start it.</summary>
+    [HttpPost("{id:int}/release")]
+    public Task<ActionResult<WorkOrderListItemDto>> Release(int id, CancellationToken cancellationToken) =>
+        ChangeStatus(id, (w, _) => w.TryRelease(), cancellationToken);
+
+    /// <summary>Released -> InProgress. Records the actual start time.</summary>
+    [HttpPost("{id:int}/start")]
+    public Task<ActionResult<WorkOrderListItemDto>> Start(int id, CancellationToken cancellationToken) =>
+        ChangeStatus(id, (w, now) => w.TryStart(now), cancellationToken);
+
+    /// <summary>InProgress -> Completed. Records the actual end time.</summary>
+    [HttpPost("{id:int}/complete")]
+    public Task<ActionResult<WorkOrderListItemDto>> Complete(int id, CancellationToken cancellationToken) =>
+        ChangeStatus(id, (w, now) => w.TryComplete(now), cancellationToken);
+
+    /// <summary>Draft or Released -> Cancelled.</summary>
+    [HttpPost("{id:int}/cancel")]
+    public Task<ActionResult<WorkOrderListItemDto>> Cancel(int id, CancellationToken cancellationToken) =>
+        ChangeStatus(id, (w, _) => w.TryCancel(), cancellationToken);
+
+    private async Task<ActionResult<WorkOrderListItemDto>> ChangeStatus(
+        int id, Func<WorkOrder, DateTime, bool> step, CancellationToken cancellationToken)
+    {
+        var result = await commands.ChangeStatusAsync(id, step, cancellationToken);
+
+        return result switch
+        {
+            StatusChangeResult.Changed => Ok(await queries.GetByIdAsync(id, cancellationToken)),
+            StatusChangeResult.NotFound => NotFound(),
+            _ => Problem(
+                title: "The current status of this work order does not allow this step.",
+                statusCode: StatusCodes.Status409Conflict),
+        };
+    }
 }

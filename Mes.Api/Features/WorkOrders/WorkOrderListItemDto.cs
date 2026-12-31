@@ -15,4 +15,6 @@ public record WorkOrderListItemDto(
     int Priority,
     string? EquipmentCode,
     DateTime? PlannedStartAt,
-    DateTime? PlannedEndAt);
+    DateTime? PlannedEndAt,
+    DateTime? StartedAt,
+    DateTime? CompletedAt);

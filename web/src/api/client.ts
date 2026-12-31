@@ -9,7 +9,7 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   throw new Error(messages || `The server answered with status ${response.status}.`)
 }
 
-export function post<T>(url: string, body: unknown): Promise<T> {
+export function post<T>(url: string, body?: unknown): Promise<T> {
   return request<T>(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

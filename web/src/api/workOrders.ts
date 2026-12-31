@@ -13,7 +13,12 @@ export type WorkOrder = {
   equipmentCode: string | null
   plannedStartAt: string | null
   plannedEndAt: string | null
+  startedAt: string | null
+  completedAt: string | null
 }
+
+// Each step has its own address on the server, e.g. POST /api/workorders/7/start
+export type WorkOrderStep = 'release' | 'start' | 'complete' | 'cancel'
 
 export type NewWorkOrder = {
   itemCode: string
@@ -29,3 +34,6 @@ const URL = '/api/workorders'
 export const getWorkOrders = () => request<WorkOrder[]>(URL)
 
 export const createWorkOrder = (order: NewWorkOrder) => post<WorkOrder>(URL, order)
+
+export const changeWorkOrderStatus = (id: number, step: WorkOrderStep) =>
+  post<WorkOrder>(`${URL}/${id}/${step}`)

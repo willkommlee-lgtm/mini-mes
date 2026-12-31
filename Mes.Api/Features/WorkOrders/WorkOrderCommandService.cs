@@ -4,10 +4,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Mes.Api.Features.WorkOrders;
 
+public enum StatusChangeResult
+{
+    Changed,
+    NotFound,
+    NotAllowed,
+}
+
 public interface IWorkOrderCommandService
 {
     /// <summary>Creates a draft work order and returns its id.</summary>
     Task<int> CreateAsync(CreateWorkOrderRequest request, CancellationToken cancellationToken);
+
+    /// <summary>Runs one status step, e.g. <c>(w, now) => w.TryStart(now)</c>, and saves it.</summary>
+    Task<StatusChangeResult> ChangeStatusAsync(
+        int id, Func<WorkOrder, DateTime, bool> step, CancellationToken cancellationToken);
 }
 
 /// <summary>
@@ -39,6 +50,31 @@ public class WorkOrderCommandService(MesDbContext db) : IWorkOrderCommandService
         await db.SaveChangesAsync(cancellationToken);
 
         return workOrder.Id;
+    }
+
+    public async Task<StatusChangeResult> ChangeStatusAsync(
+        int id, Func<WorkOrder, DateTime, bool> step, CancellationToken cancellationToken)
+    {
+        var workOrder = await db.WorkOrders.SingleOrDefaultAsync(w => w.Id == id, cancellationToken);
+        if (workOrder is null) return StatusChangeResult.NotFound;
+
+        var now = DateTime.UtcNow;
+        if (!step(workOrder, now)) return StatusChangeResult.NotAllowed;
+
+        workOrder.UpdatedAt = now;
+        workOrder.UpdatedBy = CurrentUser;
+
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // Someone else changed this work order between our read and our save.
+            return StatusChangeResult.NotAllowed;
+        }
+
+        return StatusChangeResult.Changed;
     }
 
     /// <summary>

@@ -53,5 +53,7 @@ public class WorkOrderQueryService(MesDbContext db) : IWorkOrderQueryService
             w.Priority,
             w.EquipmentCode,
             w.PlannedStartAt,
-            w.PlannedEndAt);
+            w.PlannedEndAt,
+            w.StartedAt,
+            w.CompletedAt);
 }
