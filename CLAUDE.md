@@ -19,7 +19,7 @@ simulator stands in for them and calls the MES over REST.
 ## Stack
 
 - .NET 10 (LTS), ASP.NET Core Web API with controllers
-- EF Core, code-first migrations
+- EF Core, code-first migrations, snake_case names (EFCore.NamingConventions)
 - PostgreSQL 18 in a Docker container
 - SignalR for live equipment data
 - React + TypeScript + Vite, Ant Design, TanStack Query

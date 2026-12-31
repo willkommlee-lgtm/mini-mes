@@ -9,7 +9,6 @@ public class WorkOrderConfiguration : AuditableEntityConfiguration<WorkOrder>
 {
     protected override void ConfigureEntity(EntityTypeBuilder<WorkOrder> builder)
     {
-        builder.ToTable("WorkOrders");
         builder.HasKey(w => w.Id);
 
         builder.Property(w => w.WorkOrderNo).HasMaxLength(30).IsRequired();
@@ -28,7 +27,7 @@ public class WorkOrderConfiguration : AuditableEntityConfiguration<WorkOrder>
         // defaults, to avoid EF's sentinel-value warning.
 
         // Maps to PostgreSQL's built-in xmin system column, so no extra column is created.
-        builder.Property(w => w.RowVersion).IsRowVersion();
+        builder.Property(w => w.RowVersion).HasColumnName("xmin").IsRowVersion();
 
         builder.HasData(WorkOrderSeed.Data);
     }
